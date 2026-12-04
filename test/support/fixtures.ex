@@ -1,6 +1,6 @@
 defmodule AshProvenance.Fixtures do
   @moduledoc false
-  # Five invented scenarios used for the committed PROV-O fixtures. Ids are placeholders.
+  # Six invented scenarios used for the committed PROV-O fixtures. Ids are placeholders.
 
   alias AshProvenance.{Address, EntityRef, Explanation, Gap, Integrity, Plan, Step}
 
@@ -14,7 +14,8 @@ defmodule AshProvenance.Fixtures do
       {"decision", decision()},
       {"impersonated_write", impersonated_write()},
       {"erased_masked_digest", erased_masked_digest()},
-      {"composite_as_of_gaps", composite_as_of_gaps()}
+      {"composite_as_of_gaps", composite_as_of_gaps()},
+      {"agent_run", agent_run()}
     ]
   end
 
@@ -172,4 +173,20 @@ defmodule AshProvenance.Fixtures do
   end
 
   defp addr(type, id, attribute), do: Address.new!(base: @base, type: type, id: id, attribute: attribute)
+
+  def agent_run do
+    AshProvenance.AgentRun.explain!(addr("release_note", "rn-4", "body"), %{
+      id: "run-42",
+      agent: "release writer",
+      at: ~U[2026-12-04 10:00:00Z],
+      execution_context: :eval,
+      mission: %{goal_item: "release-notes", goal_version: 3, approval_digest: String.duplicate("ab", 32)},
+      approved_by: "release manager",
+      verdict: %{
+        "verdict" => "met",
+        "criteria" => [%{"id" => "AC-1", "verdict" => "met"}, %{"id" => "AC-2", "verdict" => "met"}]
+      },
+      evidence: [addr("acceptance_atom", "atom-1", nil), addr("acceptance_atom", "atom-2", nil)]
+    })
+  end
 end
