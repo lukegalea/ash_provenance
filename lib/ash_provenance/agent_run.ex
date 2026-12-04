@@ -247,15 +247,18 @@ defmodule AshProvenance.AgentRun do
   defp criterion_verdict(_), do: "unknown"
 
   defp build(step_opts) do
-    Enum.reduce_while(step_opts, {:ok, []}, fn opts, {:ok, acc} ->
-      case opts |> Enum.reject(fn {_, v} -> is_nil(v) end) |> Step.new() do
-        {:ok, step} -> {:cont, {:ok, [step | acc]}}
-        {:error, _} = error -> {:halt, error}
-      end
-    end)
-    |> case do
-      {:ok, steps} -> {:ok, Enum.reverse(steps)}
-      error -> error
+    step_opts
+    |> Enum.reduce_while({:ok, []}, &add_step/2)
+    |> reverse_ok()
+  end
+
+  defp add_step(opts, {:ok, acc}) do
+    case opts |> Enum.reject(fn {_, v} -> is_nil(v) end) |> Step.new() do
+      {:ok, step} -> {:cont, {:ok, [step | acc]}}
+      {:error, _} = error -> {:halt, error}
     end
   end
+
+  defp reverse_ok({:ok, steps}), do: {:ok, Enum.reverse(steps)}
+  defp reverse_ok(error), do: error
 end

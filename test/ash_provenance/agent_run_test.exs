@@ -122,12 +122,14 @@ defmodule AshProvenance.AgentRunTest do
     assert {:error, {:invalid, :mission}} = AgentRun.explain(subject(), run(%{mission: %{goal_version: 1}}))
     assert {:error, {:invalid, :evidence}} = AgentRun.explain(subject(), run(%{evidence: :lots}))
     assert {:error, _} = AgentRun.explain(subject(), run(%{evidence: ["not a ref"]}))
-    assert_raise ArgumentError, fn -> AgentRun.explain!(subject(), %{}) end
+    no_agent = Map.delete(run(), :agent)
+    assert_raise ArgumentError, fn -> AgentRun.explain!(subject(), no_agent) end
   end
 
   test "exports to PROV-O with the mission as the plan" do
     json = ProvO.to_jsonld(Fixtures.agent_run()) |> Jason.encode!()
-    assert json =~ "agent_run:run-42"
+    assert json =~ "/agent_run/run-42\""
+    assert json =~ "/agent_run/run-42#verdict"
     assert json =~ "release-notes@3#abababab"
   end
 end
