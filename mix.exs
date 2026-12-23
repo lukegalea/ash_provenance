@@ -13,7 +13,7 @@ defmodule AshProvenance.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description:
-        "Plain-data contract for explaining where a value came from: addresses, PROV-DM steps, typed gaps and a PROV-O JSON-LD export.",
+        "Describe where a value came from as plain data: the steps that produced it, the gaps where the answer stops, and a PROV-O JSON-LD export.",
       package: package(),
       source_url: @source_url
     ]
@@ -36,7 +36,7 @@ defmodule AshProvenance.MixProject do
     [
       licenses: ["MIT"],
       links: %{"Source" => @source_url},
-      files: ~w(lib mix.exs README.md usage-rules.md CHANGELOG.md NOTICE LICENSE .formatter.exs)
+      files: ~w(lib docs mix.exs README.md usage-rules.md CHANGELOG.md NOTICE LICENSE .formatter.exs)
     ]
   end
 end
