@@ -1,0 +1,70 @@
+{
+  "status": {
+    "stage": "early",
+    "note": "0.1.0, git only."
+  },
+  "spectrum": {
+    "rung": "substrate",
+    "note": "It describes what happened. It decides nothing."
+  },
+  "links": {
+    "domain_map": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md",
+    "spectrum": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum"
+  },
+  "works_with": [
+    {
+      "package": "ash_judgments",
+      "enables": "\"Where did this fact come from?\", answered from recorded judgments.",
+      "evidence": "lib/ash_provenance/explanation.ex"
+    },
+    {
+      "package": "ash_evidence",
+      "enables": "An assertion traced back to the document it was read from.",
+      "evidence": "lib/ash_provenance/step.ex"
+    },
+    {
+      "package": "ash_mdm",
+      "enables": "A golden record's value traced back to its sources.",
+      "evidence": "lib/ash_provenance/entity_ref.ex"
+    },
+    {
+      "package": "ash_strangler",
+      "enables": "A facade's field explained through the legacy mapping.",
+      "evidence": "lib/ash_provenance/address.ex"
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "`Address` and `EntityRef`",
+      "kind": "structs naming a value or a record version",
+      "evidence": "lib/ash_provenance/address.ex"
+    },
+    {
+      "name": "`Step`, `Gap` and `Explanation`",
+      "kind": "the answer: statements, where it stops, and its bounds",
+      "evidence": "lib/ash_provenance/explanation.ex"
+    },
+    {
+      "name": "`AgentRun.explain/3`",
+      "kind": "an explanation of a value an agent run produced",
+      "evidence": "lib/ash_provenance/agent_run.ex"
+    },
+    {
+      "name": "`MatchedRules.classify/4`",
+      "kind": "reads a decision record as matched rules, no match or a gap",
+      "evidence": "lib/ash_provenance/matched_rules.ex"
+    },
+    {
+      "name": "`Export.ProvO.to_jsonld/1`",
+      "kind": "PROV-O JSON-LD export",
+      "evidence": "lib/ash_provenance/export/prov_o.ex"
+    }
+  ],
+  "example": "test/ash_provenance/export/prov_o_test.exs",
+  "limits": [
+    "It stores nothing and finds nothing. The host walks its own records and builds the structs.",
+    "It does not check who may see a value. Mask or leave out what the reader may not see before you build.",
+    "It does not verify integrity. A step records the result of a check that somebody else ran.",
+    "`MatchedRules` reads an empty match list recorded before 23 September 2026 as not recorded, not as no match."
+  ]
+}
