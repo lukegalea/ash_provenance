@@ -5,8 +5,8 @@ defmodule AshProvenance.GapTest do
 
   @of Address.new!(base: "https://app.example.com/id", type: "t", id: "1")
 
-  test "all five kinds build" do
-    for kind <- [:unreadable, :failed, :erased, :not_recorded, :archived],
+  test "all seven kinds build" do
+    for kind <- [:unreadable, :failed, :erased, :not_recorded, :archived, :truncated, :outcome_unknown],
         do: assert({:ok, %Gap{}} = Gap.new(kind: kind, of: @of))
 
     assert {:error, _} = Gap.new(kind: :other)

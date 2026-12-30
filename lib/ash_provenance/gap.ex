@@ -2,7 +2,9 @@ defmodule AshProvenance.Gap do
   @moduledoc """
   A place where an explanation stops, and why.
 
-  Kinds: `:unreadable` (the reader may not see the antecedent), `:failed`, `:erased`, `:not_recorded`, `:archived`.
+  Kinds: `:unreadable` (the reader may not see the antecedent), `:failed`, `:erased`, `:not_recorded`, `:archived`,
+  `:truncated` (the explanation stopped at its step bound; steps it owed were not written), `:outcome_unknown`
+  (an effect the run started has no settled outcome, so the value may rest on it).
   `of` is the address of the readable value this is an antecedent of. `receipt` is a trace reference to the shred
   receipt and is allowed only on `:erased`. An `:unreadable` gap carries only `kind` and `of`: no receipt, time or
   summary, so nothing about the hidden row leaks.
@@ -10,7 +12,7 @@ defmodule AshProvenance.Gap do
 
   alias AshProvenance.Address
 
-  @kinds [:unreadable, :failed, :erased, :not_recorded, :archived]
+  @kinds [:unreadable, :failed, :erased, :not_recorded, :archived, :truncated, :outcome_unknown]
 
   @enforce_keys [:kind]
   defstruct [:kind, :of, :receipt, :at, :summary]

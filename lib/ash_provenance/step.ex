@@ -13,7 +13,8 @@ defmodule AshProvenance.Step do
   `entity` and `antecedent` are an `AshProvenance.EntityRef` or `AshProvenance.Address`. `activity` is a trace
   reference `"<type>:<encoded id>"`. `agent_label` is a display label, never an identifier. A nil `execution_context`
   means "not recorded". `value` is `nil` (none shown), `:masked` (a value the reader may not see) or `{:value, scalar}`.
-  A nil `integrity` means "not checked".
+  A nil `integrity` means "not checked". `open_world` true marks a step whose subject a run produced after it had
+  read from outside the host (the agent package's `tainted?`); nil means not recorded.
   """
 
   alias AshProvenance.{Address, EntityRef, Integrity, Plan}
@@ -55,7 +56,8 @@ defmodule AshProvenance.Step do
     :granularity,
     :value,
     :summary,
-    :integrity
+    :integrity,
+    :open_world
   ]
 
   @enforce_keys [:relation, :granularity]
@@ -76,7 +78,8 @@ defmodule AshProvenance.Step do
           granularity: :value | :record,
           value: value(),
           summary: binary() | nil,
-          integrity: Integrity.t() | nil
+          integrity: Integrity.t() | nil,
+          open_world: boolean() | nil
         }
 
   @doc "The relations a step may have."
@@ -136,6 +139,7 @@ defmodule AshProvenance.Step do
   defp valid?(:value, {:value, v}), do: is_binary(v) or is_number(v) or is_boolean(v)
   defp valid?(:summary, s), do: is_binary(s) and byte_size(s) <= 280 and String.valid?(s)
   defp valid?(:integrity, %Integrity{}), do: true
+  defp valid?(:open_world, b) when is_boolean(b), do: true
   defp valid?(_, _), do: false
 
   defp label?(label), do: is_binary(label) and label != "" and String.valid?(label)
