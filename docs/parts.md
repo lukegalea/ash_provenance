@@ -12,7 +12,9 @@ Reference for [ash_provenance](../README.md).
 - `AshProvenance.Step`: one statement with a relation: `was_generated_by`, `was_derived_from`, `used`,
   `was_attributed_to`, `was_associated_with`, `acted_on_behalf_of`, `was_invalidated_by`, `was_revision_of` or
   `had_primary_source`.
-- `AshProvenance.Gap`: where an answer stops: `unreadable`, `failed`, `erased`, `not_recorded` or `archived`.
+- `AshProvenance.Gap`: where an answer stops: `unreadable`, `failed`, `erased`, `not_recorded`, `archived`,
+  `truncated` (the explanation stopped at its step bound; steps it owed were not written) or `outcome_unknown`
+  (an effect the run started has no settled outcome, so the value may rest on it).
 - `AshProvenance.MatchedRules`: classifies a recorded decision evaluation as matched rules, no rule matched, or a gap.
 - `AshProvenance.Explanation`: subject, steps, gaps and bounds (`max_depth`, `max_steps`, `depth`, `step_count`,
   `cut?`).

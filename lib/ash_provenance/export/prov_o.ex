@@ -120,6 +120,7 @@ defmodule AshProvenance.Export.ProvO do
         optional("prov:atTime", step.at && datetime(step.at)) ++
         [{"ap:granularity", Atom.to_string(step.granularity)}] ++
         optional("ap:executionContext", step.execution_context && Atom.to_string(step.execution_context)) ++
+        optional("ap:openWorld", if(step.open_world == true, do: true)) ++
         optional("ap:plan", step.plan && Plan.format(step.plan)) ++
         optional("ap:summary", step.summary) ++
         optional("ap:integrity", step.integrity && integrity(step.integrity))
