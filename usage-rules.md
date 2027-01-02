@@ -16,3 +16,7 @@
 - For a value an agent run produced, build the explanation with `AgentRun.explain/3` from the host's run, mission,
   verdict and evidence. Pass `evidence: nil` when it was not recorded and `[]` when the verdict rests on nothing; never
   pass `[]` for "not recorded".
+- Turn a recorded decision evaluation into an answer or a gap with `MatchedRules.classify/4`. An empty list of matched
+  rules can mean "not recorded", so never read it as "no rule matched" yourself.
+- Write a plan reference with `Plan.format/3` and read one with `Plan.parse/1` (`key@version#hash8`). Record a check of a
+  step with `Integrity.new/1`; `:unchained` is not `:verified`.
